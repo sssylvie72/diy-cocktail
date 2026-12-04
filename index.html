@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從零開始學調酒</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{--bg:#F4F0F7;--surface:#FFFFFF;--ink:#2A1B3D;--muted:#6B5B7E;--line:#DDD3E8;--accent:#F4A340;--accent-ink:#3A2200;--berry:#C2185B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1226;--surface:#261A38;--ink:#F1E9FA;--muted:#B9A9D0;--line:#3D2D57;--accent:#F7B35C;--accent-ink:#2A1800;--berry:#FF7AA8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1226;--surface:#261A38;--ink:#F1E9FA;--muted:#B9A9D0;--line:#3D2D57;--accent:#F7B35C;--accent-ink:#2A1800;--berry:#FF7AA8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang SC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.3;margin:0}
+h1{font-size:clamp(1.9rem,7.5vw,2.8rem);font-weight:900}
+h2{font-size:1.3rem;margin:8px 0 12px}
+.lead{color:var(--muted);max-width:34em;margin:10px 0 16px}
+.tabs,.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.chips{flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab,.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.head{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:16px}
+.glass{flex:none;width:68px;height:102px;border:2px solid var(--ink);border-top-width:1px;border-radius:2px 2px 16px 16px;display:flex;flex-direction:column-reverse;overflow:hidden}
+.glass i{display:block;width:100%}
+.meta{color:var(--muted);font-size:.9rem}
+.name{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;font-size:1.15rem}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.body h3{font-size:1rem;margin:14px 0 6px}
+.body ol{margin:0;padding-left:1.3em}
+.ing{list-style:none;padding:0;margin:0}
+.ing li,.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:3px 0}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.5em;border:1px solid var(--ink)}
+.note{background:var(--bg);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar b{display:block;height:100%;background:var(--accent);transition:width .3s}
+.fbar{display:flex;height:22px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0}
+.fbar span{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--berry);flex:none}
+.lnk{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 10px;font-size:.85rem}
+.pad{padding:14px 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.opt.ok{border-color:#2E8B57;background:rgba(46,139,87,.15)}
+.opt.no{border-color:var(--berry);background:rgba(176,46,88,.12)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 22px;font-weight:700}
+.total{font-family:"Noto Serif TC",serif;font-size:1.4rem;font-weight:700}
+.stage{margin:24px 0 8px}.stage h2{margin:0}
+.pts{margin:12px 0;padding-left:1.2em}.pts li{margin-bottom:8px}
+.ic{flex:none;width:60px;display:flex;justify-content:center}.ic svg{width:52px;height:82px}
+dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;color:var(--muted)}
+.glass.big{width:120px;height:180px;margin:16px auto 4px}
+.glass.big i{transform-origin:bottom;animation:fill .7s ease-out both}
+@keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.glass.big i{animation:none}}
+.art{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;margin:16px 0 8px}.art figure{margin:0;text-align:center;font-size:.85rem;color:var(--muted);min-width:80px;max-width:130px}.art svg{width:72px;height:112px;display:block;margin:0 auto 4px}.art svg.wd{width:130px;height:104px}.art svg.sq{width:96px;height:96px}.art .glass{width:72px;height:108px;margin:0 auto 4px}.art .fbar{width:120px;height:26px;margin:30px auto 8px}
+.brand{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}.brand svg{width:72px;height:144px;flex:none}
+.fl{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-top:3px}.fl span{width:3.4em}.fl u{flex:1;height:6px;background:var(--line);border-radius:3px}.fl b{display:block;height:6px;border-radius:3px;background:var(--accent)}
+.pw{position:relative;flex:none;width:72px;height:144px}.pw svg{width:72px;height:144px}.pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--surface);border-radius:8px;display:none}.pw.on img{display:block}
+footer{margin-top:28px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="chips" id="langs"></div>
+<h1 id="ttl"></h1>
+<p class="lead" id="lead"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main id="view"></main>
+<footer id="foot"></footer>
+</div>
+<script>
+var P="從从開开學学調调著着習习線线經经選选購购單单測测驗验庫库認认識识養养潔洁嘗尝點点記记產产區区風风萊莱龍龙蘭兰檸柠黃黄雙双漿浆類类軟软飲饮質质練练搖摇壺壶節节網网師师盪荡門门雞鸡羅罗乾干馬马裡里給给問问題题後后編编離离讀读書书歷历攪搅勻匀靜静種种擇择裝装飾饰達达準准當当價价參参間间與与異异適适滿满齡龄請请車车總总組组議议買买濾滤決决氣气長长補补樂乐釋释鮮鲜寧宁蘇苏葉叶島岛驟骤鎮镇塊块擰拧輕轻顆颗壓压搗捣麼么處处並并溫温礎础穩稳動动複复對对錯错結结約约來来倫伦個个傳传內内兩两別别噴喷國国圓圆圖图夠够層层帶带幾几強强愛爱態态應应換换擋挡斷断於于時时會会條条構构樣样機机檢检櫻樱欖榄沖冲淨净減减湯汤滾滚潤润濃浓濕湿為为煙烟燻熏爛烂爾尔現现瑪玛確确穀谷筆笔紅红純纯紙纸細细絲丝緣缘緻致縮缩聞闻腳脚膠胶莖茎蓋盖藍蓝術术製制見见規规觸触計计詳详語语變变讓让負负責责貼贴較较載载轉转週周進进過过釀酿針针銅铜鋼钢鍍镀陳陈階阶頁页項项順顺頓顿頭头餾馏體体鹽盐麗丽麥麦貴贵標标實实際际籤签劃划義义評评僅仅簡简雜杂膩腻濟济鑑鉴盡尽鹹咸側侧關关鍵键備备錄录連连續续數数貢贡獻献寫写詞词說说屬属聲声剛刚".match(/../g),M={};
+P.forEach(function(p){M[p[0]]=p[1]});
+function cv(s){return s.replace(/[\u4e00-\u9fff]/g,function(c){return M[c]||c})}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var nl=navigator.language||"en",lang=load("bs-lang",/^zh-(CN|SG)/i.test(nl)?"cn":/^zh/i.test(nl)?"tw":"en");
+function t(s){var p=String(s).split("|");if(lang=="en"&&p[1]!=null)return p[1];return lang=="cn"?cv(p[0]):p[0]}
+function $(s){return document.querySelector(s)}
+var U={title:"從零開始學調酒|Learn Cocktails from Zero",lead:"跟著 13 步學習路線，從器具、基酒、框架一路做到經典酒款。|Follow a 13-step path from tools and base spirits to frameworks and classic cocktails.",
+path:"學習路線|Roadmap",rec:"配方庫|Recipes",fw:"框架|Frameworks",shop:"選購清單|Shopping",quiz:"小測驗|Quiz",sp:"酒款圖鑑|Bottle guide",spnote:"價格為 700 ml 左右的參考區間，依通路、地區與時間而異，購買前請自行比價。瓶身為示意插畫，並非實際標籤。|Prices are rough ranges for about 700 ml and vary by store, region and time; compare before buying. Bottles are stylized illustrations, not real labels.",fln:"（風味條為我的主觀簡化評分，僅供比較。）|(Flavor bars are my own simplified ratings, for comparison only.)",gloss:"術語|Glossary",prac:"動手練習|Practice",all:"全部|All",prog:"你的進度|Your progress",ing:"材料（杯中比例如圖）|Ingredients (glass shows the ratio)",steps:"步驟|Steps",go:"前往|Open",
+tip:"找酸甜平衡：做好先嘗，每次只調整約 5 ml。|Balancing sweet and sour: taste first, then adjust by about 5 ml at a time.",see:"查看配方|See recipes",
+c0:"器具|Tools",c1:"基酒與副材料|Spirits and mixers",total:"已選總價|Selected total",start:"選起步組合|Pick starter set",hint:"建議先買器具，再買琴酒與威士忌。價格為參考區間，依通路與品牌而異。|Start with tools, then gin and whisky. Prices are rough ranges and vary by store and brand.",
+qn:"題目|Question",nx:"下一題|Next",res:"看結果|See result",again:"重新測驗|Retry",sc:"答對|Correct",ok:"答對了。|Correct. ",no:"答錯了。|Not quite. ",
+foot:"請適量飲酒，未滿法定年齡請勿飲酒，飲酒後不要開車。|Drink responsibly; do not drink under the legal age or before driving."};
+var N={gin:["琴酒|Gin","#BFD9E6"],wh:["波本威士忌|Bourbon whiskey","#B8702F"],rum:["白萊姆酒|White rum","#E8C26A"],teq:["龍舌蘭|Tequila","#E9D9A0"],vod:["伏特加|Vodka","#E6E9EC"],brandy:["白蘭地|Brandy","#C98A3A"],ts:["橙皮酒|Triple sec","#F0A25A"],lime:["新鮮萊姆汁|Fresh lime juice","#9CCB5A"],lem:["新鮮檸檬汁|Fresh lemon juice","#F1E27A"],syr:["單糖漿|Simple syrup","#F4E6B8"],soda:["蘇打水|Soda water","#CFE6EE"],ton:["通寧水|Tonic water","#DCEBF1"],cola:["可樂|Cola","#6B3E26"],cam:["金巴利|Campari","#D6334B"],sv:["甜味美思|Sweet vermouth","#8E2A2A"],dv:["乾味美思|Dry vermouth","#F3F0C8"],bit:["苦精|Bitters",""],mint:["薄荷葉|Mint leaves",""],sug:["方糖|Sugar cube",""],wat:["水|Water","#CFE6EE"],
+shaker:["雪克杯|Shaker"],jig:["量酒器|Jigger"],spoon:["吧匙|Bar spoon"],strn:["濾冰器|Strainer"],mg:["攪拌杯|Mixing glass"],jui:["榨汁器|Citrus juicer"]};
+var RM=[["認識器具|Know your tools","了解每件器具的作用，以及保養與清潔。|Learn what each tool does, plus care and cleaning."],
+["品嘗六大基酒|Taste the six base spirits","先重點記金酒與威士忌的特點、產區、風味，再依序認識萊姆酒、龍舌蘭、白蘭地、伏特加。|Start with gin and whisky (character, region, flavor), then rum, tequila, brandy and vodka."],
+["果汁與糖漿|Juices and syrups","學會榨檸檬汁，分清青檸與黃檸，認識單糖漿（1:1）與雙糖漿（2:1）的甜度，記下果汁與軟飲的保存與最佳飲用期。|Juice citrus properly, tell limes from lemons, know 1:1 vs 2:1 syrup, and track the shelf life of juices and sodas."],
+["練習搖壺|Practice shaking","找到自己的節奏，可先看看網路上其他老師的搖盪教學影片。|Find your own rhythm; watch other bartenders’ shaking tutorials online."],
+["入門經典五杯|Five starter classics","金菲士、威士忌酸、尼格羅尼、大吉利、乾馬丁尼。先照店裡配方做，再拆解框架，找酸甜平衡。|Gin Fizz, Whisky Sour, Negroni, Daiquiri, Dry Martini. Follow a house recipe first, then break it down and find the balance."],
+["雞尾酒框架|Cocktail frameworks","熟悉框架，才知道酒哪裡出了問題，之後的改編與特調都離不開它。|Frameworks show what went wrong, and every twist or original drink builds on them."],
+["認識利口酒與味美思|Liqueurs and vermouth","分辨各類利口酒、味美思與草本酒，多嘗多比較。|Tell liqueurs, vermouths and herbal spirits apart; taste often."],
+["讀書|Read","了解雞尾酒歷史與起源、威士忌產區等。|Learn cocktail history and origins, whisky regions and more."],
+["練習攪拌|Practice stirring","攪拌不用急，多嘗別人做的酒；先練手感，要勻速且安靜。|No rush: taste others’ drinks and practice a steady, quiet stir."],
+["苦精的用法|Using bitters","了解苦精的種類與使用方式。|Learn the types of bitters and how to use them."],
+["杯具選擇|Choosing glassware","不同的酒配不同的杯子。|Match the glass to the drink."],
+["裝飾與植物保存|Garnish and herb storage","選用適合的裝飾，並學會各類植物的保存方法。|Pick suitable garnishes and learn how to store herbs and plants."],
+["分子調酒|Molecular cocktails","當經典酒款能達到店裡的出品水準，再來了解。|Only after your classics reach bar quality."]];
+var LK={0:"shop",1:"sp",4:"rec",5:"fw",6:"sp"};
+var FO=["sour","fizz","old","equal","mart","high","long"];
+var F={sour:["酸酒 Sour|Sour","基酒 2 : 酸 1 : 甜 1，依口味微調。|Spirit 2 : sour 1 : sweet 1, adjusted to taste.",[[2,"#E8C26A"],[1,"#9CCB5A"],[1,"#F4E6B8"]]],
+fizz:["菲士 Fizz|Fizz","酸酒再用蘇打水補滿。|A sour topped with soda.",[[2,"#E8C26A"],[1,"#9CCB5A"],[1,"#F4E6B8"],[3,"#CFE6EE"]]],
+old:["老式 Old Fashioned|Old Fashioned","烈酒 + 糖 + 苦精，用攪拌控制稀釋。|Spirit + sugar + bitters, dilution set by stirring.",[[9,"#B8702F"],[1,"#F4E6B8"]]],
+equal:["等份 Equal parts|Equal parts","基酒 1 : 苦味酒 1 : 甜味美思 1。|Spirit 1 : bitter liqueur 1 : sweet vermouth 1.",[[1,"#BFD9E6"],[1,"#D6334B"],[1,"#8E2A2A"]]],
+mart:["馬丁尼 Martini|Martini","基酒 6 : 味美思 1，比例決定乾度。|Spirit 6 : vermouth 1; the ratio sets dryness.",[[6,"#BFD9E6"],[1,"#F3F0C8"]]],
+high:["高球 Highball|Highball","烈酒 1 : 氣泡飲 3。|Spirit 1 : fizzy mixer 3.",[[1,"#BFD9E6"],[3,"#DCEBF1"]]],
+long:["長飲 Long drink|Long drink","多種烈酒 + 酸甜 + 可樂補滿。|Several spirits + sour and sweet, topped with cola.",[[5,"#E6E9EC"],[2,"#F1E27A"],[2,"#F4E6B8"],[3,"#6B3E26"]]]};
+var R=[["大吉利 Daiquiri|Daiquiri","sour","搖盪|Shake","碟形杯|Coupe",[["rum","45 ml",45],["lime","25 ml",25],["syr","15 ml",15]],"杯子先冰鎮；材料與冰塊入雪克杯；搖約 12 秒；濾冰後倒入杯中|Chill the glass; add everything with ice to the shaker; shake about 12 s; strain into the glass"],
+["威士忌酸 Whisky Sour|Whisky Sour","sour","搖盪|Shake","古典杯|Rocks glass",[["wh","45 ml",45],["lem","22 ml",22],["syr","15 ml",15]],"材料與冰塊入雪克杯；搖約 12 秒；濾冰倒入裝冰的杯子|Shake everything with ice about 12 s; strain over fresh ice"],
+["金菲士 Gin Fizz|Gin Fizz","fizz","搖盪 + 補蘇打水|Shake + top","高球杯|Highball",[["gin","45 ml",45],["lem","25 ml",25],["syr","15 ml",15],["soda","60 ml",60]],"琴酒、檸檬汁、糖漿加冰搖盪；濾入杯中；補上蘇打水|Shake gin, lemon and syrup with ice; strain into the glass; top with soda"],
+["瑪格麗特 Margarita|Margarita","sour","搖盪|Shake","碟形杯|Coupe",[["teq","50 ml",50],["ts","20 ml",20],["lime","15 ml",15]],"可選：杯口沾鹽；材料加冰搖約 12 秒；濾冰入杯|Optional salt rim; shake with ice about 12 s; strain"],
+["老式 Old Fashioned|Old Fashioned","old","攪拌|Stir","古典杯|Rocks glass",[["wh","45 ml",45],["sug","1 顆|1 cube",0],["bit","2 dash",0],["wat","5 ml",5]],"方糖加苦精與水壓碎；加冰塊與威士忌；攪拌約 30 秒；擰橙皮增香|Muddle sugar with bitters and water; add ice and whisky; stir about 30 s; express an orange peel"],
+["尼格羅尼 Negroni|Negroni","equal","攪拌|Stir","古典杯|Rocks glass",[["gin","30 ml",30],["cam","30 ml",30],["sv","30 ml",30]],"攪拌杯加冰與三種材料；攪拌約 30 秒；濾入裝冰的杯子；放橙皮|Stir all three with ice about 30 s; strain over fresh ice; add an orange peel"],
+["乾馬丁尼 Dry Martini|Dry Martini","mart","攪拌|Stir","馬丁尼杯|Martini glass",[["gin","60 ml",60],["dv","10 ml",10]],"杯子先冰鎮；攪拌杯加冰、琴酒與味美思；攪拌約 30 秒；濾入杯中，擰檸檬皮|Chill the glass; stir gin and vermouth with ice about 30 s; strain; twist a lemon peel"],
+["金湯力 Gin & Tonic|Gin & Tonic","high","直接注入|Build","高球杯|Highball",[["gin","45 ml",45],["ton","120 ml",120]],"杯中裝滿冰；倒入琴酒；沿杯壁倒入通寧水；輕攪，放萊姆角|Fill with ice; add gin; pour tonic down the side; stir once; add a lime wedge"],
+["莫希托 Mojito|Mojito","fizz","搗壓 + 注入|Muddle + build","高球杯|Highball",[["rum","40 ml",40],["lime","30 ml",30],["syr","10 ml",10],["soda","60 ml",60],["mint","6–8 片|6–8 leaves",0]],"杯中放薄荷、糖漿與萊姆汁並輕壓；加碎冰與萊姆酒；補蘇打水，向上攪拌|Gently press mint with syrup and lime; add crushed ice and rum; top with soda and lift-stir"],
+["長島冰茶 Long Island Iced Tea|Long Island Iced Tea","long","搖盪 + 補可樂|Shake + top","高球杯|Highball",[["vod","15 ml",15],["gin","15 ml",15],["rum","15 ml",15],["teq","15 ml",15],["ts","15 ml",15],["lem","25 ml",25],["syr","20 ml",20],["cola","40 ml",40]],"除可樂外的材料加冰搖盪；濾入裝冰的杯子；補上可樂；酒精含量高，慢慢喝|Shake all but the cola with ice; strain into an ice-filled glass; top with cola; it is strong, so sip slowly"]];
+var S=[["shaker",0,400,60,15],["jig",0,250,30,10],["spoon",0,200,25,8],["strn",0,300,35,10],["mg",0,600,70,20],["jui",0,250,30,12],["gin",1,800,150,25],["wh",1,900,160,25],["rum",1,700,100,20],["teq",1,900,150,25],["vod",1,600,100,18],["brandy",1,1000,180,30],["ts",1,600,90,18],["cam",1,900,160,28],["sv",1,500,90,15],["dv",1,500,90,15],["bit",1,600,100,15]];
+var Q=[["含果汁的調酒通常用什麼技法？|Which technique suits drinks with juice?",["搖盪|Shake","攪拌|Stir","不處理|Nothing"],0,"果汁與糖漿需要搖盪，才能混合均勻並降溫。|Juice and syrup need shaking to mix and chill."],
+["酸酒的基本比例大約是？|Roughly what is the basic sour ratio?",["基酒 2：酸 1：甜 1|Spirit 2 : sour 1 : sweet 1","基酒 1：酸 3：甜 3|Spirit 1 : sour 3 : sweet 3","酒、酸、甜各 5|5 of each"],0,"這是酸酒框架，之後再依口味微調。|It is the sour framework; adjust to taste afterwards."],
+["尼格羅尼的比例是？|What is the Negroni ratio?",["1 : 1 : 1","2 : 1 : 1","6 : 1"],0,"琴酒、金巴利、甜味美思等份。|Gin, Campari and sweet vermouth in equal parts."]];
+var cur="path",ff="all",open={},done=load("bs-done2",{}),cart=load("bs-cart",{}),qi=0,score=0,ans=null;
+function price(r){return lang=="cn"?"¥"+r[3]:lang=="en"?"$"+r[4]:"NT$"+r[2]}
+function glass(r){var tot=r[4].reduce(function(a,x){return a+x[2]},0);return '<div class="glass" aria-hidden="true">'+r[4].filter(function(x){return x[2]}).map(function(x){return '<i style="height:'+(x[2]/tot*100)+'%;background:'+N[x[0]][1]+'"></i>'}).join("")+'</div>'}
+function bar(p){return '<div class="fbar" aria-hidden="true">'+p.map(function(x){return '<span style="flex:'+x[0]+';background:'+x[1]+'"></span>'}).join("")+'</div>'}
+function vRec(){var h='<div class="chips"><button class="chip" aria-pressed="'+(ff=="all")+'" data-f="all">'+t(U.all)+'</button>'+FO.map(function(k){return '<button class="chip" aria-pressed="'+(ff==k)+'" data-f="'+k+'">'+t(F[k][0])+'</button>'}).join("")+'</div>';
+ R.forEach(function(r,i){if(ff!="all"&&r[1]!=ff)return;var o=open[i];
+  h+='<div class="card"><button class="head" aria-expanded="'+!!o+'" data-i="'+i+'">'+glass(r)+'<span><span class="name">'+t(r[0])+'</span><br><span class="meta">'+t(F[r[1]][0])+'｜'+t(r[2])+'｜'+t(r[3])+'</span></span></button>';
+  if(o)h+='<div class="body">'+big(r)+'<h3>'+t(U.ing)+'</h3><ul class="ing">'+r[4].map(function(x){return '<li><span><span class="dot" style="background:'+(N[x[0]][1]||"transparent")+'"></span>'+t(N[x[0]][0])+'</span><span>'+t(x[1])+'</span></li>'}).join("")+'</ul><h3>'+t(U.steps)+'</h3><ol>'+t(r[5]).split(/；|; /).map(function(s){return '<li>'+s+'</li>'}).join("")+'</ol></div>';
+  h+='</div>'});
+ $("#view").innerHTML=h;
+ document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){ff=b.dataset.f;vRec()}});
+ document.querySelectorAll(".head").forEach(function(b){b.onclick=function(){open[b.dataset.i]=!open[b.dataset.i];vRec()}})}
+function vFw(){var h='<p class="note">'+t(U.tip)+'</p>';
+ FO.forEach(function(k){var f=F[k];h+='<div class="card pad"><h3>'+t(f[0])+'</h3><p class="meta" style="margin:4px 0">'+t(f[1])+'</p>'+bar(f[2])+'<button class="lnk" data-k="'+k+'">'+t(U.see)+'</button></div>'});
+ $("#view").innerHTML=h;
+ document.querySelectorAll(".lnk").forEach(function(b){b.onclick=function(){ff=b.dataset.k;cur="rec";render()}})}
+function vShop(){var sum=0,h='<p class="note">'+t(U.hint)+'</p><p><button class="btn" id="st">'+t(U.start)+'</button></p>';
+ S.forEach(function(r){if(cart[r[0]])sum+=lang=="cn"?r[3]:lang=="en"?r[4]:r[2]});
+ [0,1].forEach(function(c){h+='<h2>'+t(U["c"+c])+'</h2>';S.forEach(function(r){if(r[1]!=c)return;h+='<label class="chk"><input type="checkbox" data-k="'+r[0]+'"'+(cart[r[0]]?' checked':'')+'><span class="ic">'+icon(r[0])+'</span><span class="row" style="flex:1;border:0"><span>'+t(N[r[0]][0])+'</span><b>'+price(r)+'</b></span></label>'})});
+ var cu=lang=="cn"?"¥":lang=="en"?"$":"NT$";
+ h+='<p>'+t(U.total)+'：<span class="total">'+cu+sum.toLocaleString()+'</span></p>';
+ $("#view").innerHTML=h;
+ document.querySelectorAll(".chk input").forEach(function(c){c.onchange=function(){cart[c.dataset.k]=c.checked;save("bs-cart",cart);vShop()}});
+ $("#st").onclick=function(){cart={};["shaker","jig","spoon","strn","gin","wh"].forEach(function(k){cart[k]=true});save("bs-cart",cart);vShop()}}
+function vQuiz(){if(qi>=Q.length){$("#view").innerHTML='<h2>'+t(U.sc)+' '+score+' / '+Q.length+'</h2><button class="btn" id="re">'+t(U.again)+'</button>';$("#re").onclick=function(){qi=0;score=0;ans=null;mkQ();vQuiz()};return}
+ var q=Q[qi],h='<p class="meta">'+t(U.qn)+' '+(qi+1)+' / '+Q.length+'</p><h2>'+t(q[0])+'</h2>';
+ q[1].forEach(function(o,i){var c=ans===null?'':(i==q[2]?' ok':(i==ans?' no':''));h+='<button class="opt'+c+'" data-i="'+i+'"'+(ans!==null?' disabled':'')+'>'+t(o)+'</button>'});
+ if(ans!==null)h+='<p class="note">'+t(ans==q[2]?U.ok:U.no)+t(q[3])+'</p><p><button class="btn" id="nx">'+t(qi==Q.length-1?U.res:U.nx)+'</button></p>';
+ $("#view").innerHTML=h;
+ document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans=+b.dataset.i;if(ans==q[2])score++;vQuiz()}});
+ var nx=$("#nx");if(nx)nx.onclick=function(){qi++;ans=null;vQuiz()}}
+var ST=[["階段一：打基礎|Stage 1: Foundations","這幾個主題不分先後，可以同時進行。|No fixed order; study these side by side.",[0,1,2,7]],
+["階段二：練手感|Stage 2: Hands-on skills","每項都靠重複練習，挑你想先練的。|Each comes from repetition; start with whichever you like.",[3,8,9,10,11]],
+["階段三：做酒與理解|Stage 3: Making and understanding","有了基礎後開始做酒，並拆解背後的結構。|With the basics down, make drinks and study their structure.",[4,5,6]],
+["階段四：進階|Stage 4: Advanced","基礎穩了再來。|Only once the basics are solid.",[12]]];
+var PT=["雪克杯：波士頓式（兩件）速度快、好清洗；三段式自帶濾網，新手更好上手。¦量酒器決定比例是否準確；吧匙負責攪拌與量少量液體；濾冰器（Hawthorne）擋住冰塊。¦清潔：用完立刻用溫水沖洗，再以中性洗潔精洗淨並擦乾，不要用鋼絲球。¦保養：鍍層或銅製器具不放洗碗機，以免變色；有水垢時用檸檬或白醋水浸洗。|Shaker: Boston (two tins) is fast and easy to clean; a three-piece has a built-in strainer and suits beginners.¦The jigger keeps ratios accurate, the bar spoon stirs and measures small amounts, and the Hawthorne strainer holds back ice.¦Cleaning: rinse with warm water right after use, wash with mild soap, dry fully, and avoid steel wool.¦Care: keep plated or copper tools out of the dishwasher; remove limescale with lemon or vinegar water.",
+"金酒（琴酒）：以杜松子為主要香氣，倫敦干型（英國）最常用，風味是松針、柑橘皮與香料。¦威士忌：穀物釀造、橡木桶陳年。蘇格蘭有麥芽與泥煤煙燻，愛爾蘭柔順，美國波本偏玉米、帶香草與焦糖，日本細緻。調酒最常用波本與裸麥。¦萊姆酒：甘蔗或糖蜜蒸餾，主要產於加勒比海；白朗姆清爽，金與黑朗姆帶焦糖與香料。¦龍舌蘭：藍色龍舌蘭蒸餾，主要產於墨西哥；Blanco 未陳年，有草本與胡椒感。¦白蘭地：葡萄酒蒸餾後桶陳，例如法國干邑；有果乾、木質與香草味。¦伏特加：高度蒸餾與過濾，味道中性，用來承載其他風味。¦品嘗方法：倒約 15 ml 純飲，先聞再小口喝，記下香氣、甜度與酒感。|Gin: juniper-led; London Dry (England) is the standard, with pine, citrus peel and spice.¦Whisky: grain spirit aged in oak. Scotch can be malty or peaty-smoky, Irish is smooth, US bourbon leans on corn with vanilla and caramel, Japanese is delicate. Bourbon and rye are the usual cocktail picks.¦Rum: from sugarcane or molasses, mainly the Caribbean; white is light, gold and dark carry caramel and spice.¦Tequila: distilled from blue agave, mostly in Mexico; Blanco is unaged, herbal and peppery.¦Brandy: distilled wine aged in oak, such as French Cognac; dried fruit, wood and vanilla.¦Vodka: highly distilled and filtered, neutral, a clean base for other flavors.¦Tasting: sip about 15 ml neat; smell first, then a small sip, and note aroma, sweetness and heat.",
+"榨檸檬汁：先在桌面滾壓，對半切後用榨汁器壓榨，濾掉果肉與籽；現榨最好，當天用完。¦青檸與黃檸：青檸（萊姆）更酸、帶苦香，常配萊姆酒與龍舌蘭；黃檸（檸檬）更圓潤，常配威士忌與琴酒。¦單糖漿是糖與水 1:1；雙糖漿是 2:1，更濃稠也更甜，用量要相應減少。¦保存：單糖漿冷藏約 2 週；現榨柑橘汁約 1 天；蘇打水與通寧水開瓶後當天用完才有氣泡。|Juicing: roll the fruit on the counter, halve it, press with a juicer and strain out pulp and seeds; fresh is best, use it the same day.¦Lime vs lemon: lime is sharper with a bitter edge, good with rum and tequila; lemon is rounder, good with whisky and gin.¦Simple syrup is 1:1 sugar to water; rich syrup is 2:1, thicker and sweeter, so use less.¦Storage: simple syrup about 2 weeks chilled; fresh citrus juice about 1 day; open soda or tonic goes flat, so use it the same day.",
+"握法：一手托底、一手壓蓋穩住雪克杯，加滿冰塊再搖。¦動作：向前向後有力推拉，搖 10–15 秒，杯身結霜就代表夠冷。¦練習：先用水加冰練手感，求穩再求快；看網路上其他老師的教學影片模仿，慢慢找到自己的節奏。|Grip: one hand under the base, one on the lid; fill with ice before shaking.¦Motion: push and pull with force for 10–15 seconds; frost on the tin means it is cold enough.¦Practice: drill with water and ice, steady first, fast later; imitate tutorial videos until you find your own rhythm.",
+"先照配方做：大吉利、威士忌酸、金菲士、尼格羅尼、乾馬丁尼，配方都在配方庫。¦每杯做完嘗一口：太酸加糖、太甜加酸，每次只調整約 5 ml。¦再拆解框架：同一框架換基酒，例如大吉利換成琴酒，用來檢驗自己的理解。|Follow the recipes first: Daiquiri, Whisky Sour, Gin Fizz, Negroni and Dry Martini are in the library.¦Taste every drink: too sour, add sweet; too sweet, add sour; adjust by about 5 ml.¦Then break down the framework: swap the base spirit (a Daiquiri with gin) to test your understanding.",
+"框架是酒的骨架：酸酒、菲士、老式、等份、馬丁尼、高球、長飲，詳見框架分頁。¦出問題先看比例：太酸、太甜、太烈，對照框架就知道往哪調。¦改編與特調都在框架上變化：換基酒、換甜味或酸味，或加一種利口酒。|Frameworks are the skeleton of drinks; see the Frameworks tab.¦When a drink is off, check its ratio against the framework to see what to adjust.¦Twists and originals vary within a framework: swap the spirit, sweetener or sour, or add a liqueur.",
+"味美思：加強葡萄酒。甜（紅）味美思帶香料與焦糖，乾（白）味美思清爽有草本味；開瓶後冷藏，約 1–2 個月內用完。¦利口酒：橙皮、咖啡、杏仁等加糖的風味酒，負責甜味與香氣。¦草本苦酒：如金巴利（苦橙）與 Aperol（較柔和），先小口純飲，記下苦味、甜味與草本感。|Vermouth: fortified wine. Sweet (red) is spiced and caramelly, dry (white) is crisp and herbal; refrigerate after opening and use within 1–2 months.¦Liqueurs: sweetened flavored spirits (orange, coffee, almond) that add sweetness and aroma.¦Herbal bitters like Campari (bitter orange) and Aperol (milder): sip neat and note bitterness, sweetness and herbs.",
+"讀雞尾酒歷史：知道經典酒的起源，就懂配方為什麼長這樣。¦讀威士忌產區：蘇格蘭、愛爾蘭、美國、日本的風格差異。¦邊讀邊做筆記，再補進這個網站。|Read cocktail history: knowing where classics came from explains their recipes.¦Read about whisky regions: Scotland, Ireland, the US and Japan differ in style.¦Take notes as you read, then add them to this site.",
+"手法：吧匙貼著杯壁，用手指轉動讓冰塊轉而不撞。¦時間：攪拌約 25–30 秒，要勻速且安靜，嘗一口判斷冰度與稀釋。¦用在全烈酒的酒款（老式、尼格羅尼、馬丁尼）；多品嘗別人做的，慢慢找手感。|Technique: keep the spoon against the glass and turn it with your fingers so the ice rotates instead of clinking.¦Time: stir about 25–30 seconds, steady and quiet; taste to judge chill and dilution.¦Use it for spirit-only drinks (Old Fashioned, Negroni, Martini); taste others’ drinks and find your feel slowly.",
+"苦精是濃縮的香料與草本萃取，用 dash 計量（約 1 ml 以下）。¦最常用：安格仕（Angostura）與橙味苦精；老式一定會用到。¦用法：滴入酒中、滴在方糖上，或噴在杯面增香；先少加，不夠再補。|Bitters are concentrated spice and herb extracts, measured in dashes (under about 1 ml).¦Most common: Angostura and orange bitters; an Old Fashioned needs them.¦Use: dash into the drink, onto sugar, or spray over the surface; start small and add more if needed.",
+"碟形杯與馬丁尼杯：給不加冰的酒，握杯腳避免手溫傳入。¦古典杯：給加冰或烈酒類，如老式、尼格羅尼。¦高球杯：給加蘇打、通寧的長飲，容量約 250–350 ml。¦上酒前先冰鎮杯子，酒更能保持冰度。|Coupe and martini glass: for drinks served up; hold the stem so your hand does not warm it.¦Rocks glass: for drinks over ice or spirit-forward drinks like Old Fashioned and Negroni.¦Highball: for long drinks with soda or tonic, about 250–350 ml.¦Chill the glass first so the drink stays cold longer.",
+"柑橘皮：削成長條，擰一下噴出精油，再抹過杯緣。¦薄荷：輕拍釋放香氣，不要搗爛；保存時莖插水冷藏，或用濕紙巾包好。¦水果裝飾當天現切；櫻桃與橄欖泡在原汁中冷藏。|Citrus peel: cut a strip, twist it to spray the oils, then rub the rim.¦Mint: slap it to release aroma instead of crushing; store stems in water in the fridge or wrapped in a damp towel.¦Cut fruit garnish the same day; keep cherries and olives in their liquid, chilled.",
+"分子調酒用球化、泡沫、凝膠等技術改變酒的形態。¦先把經典酒款做到店裡的出品水準，再開始接觸，基本功比花樣重要。|Molecular mixology changes a drink’s form with spherification, foams and gels.¦Reach bar-quality classics first; fundamentals matter more than tricks."];
+var G=[["搖盪 Shake|Shake","含果汁、糖漿的酒用搖的，混合均勻並快速降溫。|For drinks with juice or syrup: mixes and chills fast."],["攪拌 Stir|Stir","全烈酒的酒用攪拌，口感清澈順滑。|For spirit-only drinks: clear, silky texture."],["直接注入 Build|Build","直接在杯中依序倒入材料。|Pour ingredients straight into the serving glass."],["搗壓 Muddle|Muddle","輕壓水果或香草，釋放香氣與汁液。|Gently press fruit or herbs to release aroma and juice."],["Dash","一滴到一小撮，約 1 ml 以下，多用於苦精。|A drop or small splash, under about 1 ml, mostly for bitters."],["量酒器 Jigger|Jigger","雙頭量杯，常見規格 30 ml 與 45 ml。|Double-ended measure, commonly 30 ml and 45 ml."],["裝飾 Garnish|Garnish","杯緣或杯中的果皮、水果、香草，也提供香氣。|Peel, fruit or herbs on or in the glass; adds aroma too."],["純飲 Neat|Neat","不加冰、不加水直接飲用。|Served without ice or water."],["加冰 On the rocks|On the rocks","加冰塊飲用。|Served over ice."],["補滿 Top up|Top up","最後加入蘇打水、通寧水等補滿杯子。|Finish with soda, tonic or similar to fill the glass."],["稀釋 Dilution|Dilution","冰融化帶入的水，是口感的一部分。|Water from melting ice; part of the texture."],["杯口 Rim|Rim","杯緣，可沾鹽或糖。|The edge of the glass; can be coated with salt or sugar."]];
+function vGloss(){$("#view").innerHTML='<h2>'+t(U.gloss)+'</h2><dl>'+G.map(function(g){return '<dt>'+t(g[0])+'</dt><dd>'+t(g[1])+'</dd>'}).join("")+'</dl>'}
+function big(r){var tot=r[4].reduce(function(a,x){return a+x[2]},0),n=0;return '<div class="glass big" aria-hidden="true">'+r[4].filter(function(x){return x[2]}).map(function(x){return '<i style="height:'+(x[2]/tot*100)+'%;background:'+N[x[0]][1]+';animation-delay:'+(n++*.45)+'s"></i>'}).join("")+'</div>'}
+function icon(k){var c=N[k][1],f="#9FB1BD",s='stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"',p={
+shaker:'<path d="M8 3h8v5H8z" fill="'+f+'" '+s+'/><path d="M6 8h12l-2 28H8z" fill="'+f+'" '+s+'/>',
+jig:'<path d="M4 4h16l-6 14 6 18H4l6-18z" fill="'+f+'" '+s+'/>',
+spoon:'<path d="M12 4v32" fill="none" '+s+'/><ellipse cx="12" cy="36" rx="4" ry="3" fill="'+f+'" '+s+'/><path d="M10 10l4 4M10 16l4 4M10 22l4 4" fill="none" '+s+'/>',
+strn:'<circle cx="12" cy="13" r="9" fill="'+f+'" '+s+'/><path d="M12 22v16" fill="none" '+s+'/><path d="M8 11h.01M12 8h.01M16 11h.01M10 15h.01M14 15h.01" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>',
+mg:'<path d="M5 4h14l-2 32H7z" fill="'+f+'" fill-opacity=".5" '+s+'/>',
+jui:'<path d="M3 24a9 9 0 0 1 18 0z" fill="'+f+'" '+s+'/><path d="M12 15v-5" fill="none" '+s+'/><rect x="5" y="25" width="14" height="8" rx="2" fill="'+f+'" '+s+'/>'};
+return '<svg viewBox="0 0 24 40" width="30" height="46" aria-hidden="true">'+(p[k]||'<rect x="9" y="1" width="6" height="8" rx="1" fill="var(--ink)"/><path d="M9 9h6l4 8v21a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V17z" fill="'+(c||"#7A4B2A")+'" '+s+'/>')+'</svg>'}
+var PR=["拿到器具後：雪克杯裝半滿冰塊加水，搬 15 秒，再拆開清洗擦乾，練習完整流程。¦用量酒器量出 30 ml 與 45 ml 的水，倒進同樣的杯子比較差別。|With your tools: half-fill the shaker with ice and add water, shake 15 s, then take it apart, wash and dry it to rehearse the whole routine.¦Measure 30 ml and 45 ml of water with the jigger and pour both into matching glasses to see the difference.",
+"各倒 15 ml 純飲金酒與波本，各寫下三個詞形容香氣和口感。¦做一杯金湯力和一杯波本加冰，比較基酒如何改變味道。|Taste 15 ml each of gin and bourbon neat and write three words for the aroma and flavor of each.¦Make a Gin & Tonic and a bourbon on the rocks and compare how the spirit changes the taste.",
+"榨一顆檢檬和一顆萊姆，分別嘗味道，並量出各自的汁量。¦用等量的糖與水煤單糖漿，冷藏並標上日期。|Juice one lemon and one lime, taste both and measure how much juice each gives.¦Make simple syrup with equal parts sugar and water, chill it and label the date.",
+"用水加冰搬 15 秒，每天練 5 分鐘，連續一週，錄影回看姿勢。|Shake water and ice for 15 s, 5 minutes a day for a week, and film yourself to review your form.",
+"本週做大吉利三次，每次只改變一個變數（酸或甜差 5 ml），記下哪次最平衡。|Make a Daiquiri three times, changing only one thing (sour or sweet by 5 ml) each time, and note which is best balanced.",
+"把大吉利的萊姆酒換成琶酒，再換成龍舌蘭，說出它還屬於哪個框架。|Swap the rum in a Daiquiri for gin, then tequila, and name the framework it still follows.",
+"做一杯尼格羅尼，再各嘗 10 ml 琶酒、金巴利、甜味美思，找出各自貢獻的味道。|Make a Negroni, then taste 10 ml each of gin, Campari and sweet vermouth to find what each contributes.",
+"挑一杯經典酒，查它的起源故事，寫三句筆記。|Pick one classic, look up its origin and write three lines of notes.",
+"用水加冰攝拌 30 秒，過程中不讓冰塊碰撞出聲，嘗嘗水的冰度與稀釋。|Stir water and ice for 30 s without clinking, then taste the chill and dilution.",
+"老式做兩杯：一杯 2 dash，一杯 4 dash，比較差別。|Make two Old Fashioneds, one with 2 dashes and one with 4, and compare.",
+"同一杯大吉利分別用碟形杯和古典杯喝，感受冰度與香氣的差異。|Serve the same Daiquiri in a coupe and a rocks glass and compare chill and aroma.",
+"削一條柑橘皮，在酒面上擰一下，比較有無擰皮的香氣。|Cut a citrus peel, twist it over a drink and compare the aroma with and without.",
+"先確定自己能穩定做出五杯經典，再決定是否開始。|Make sure you can reliably make the five classics before starting."];
+function art(i){var S='stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"',f="#9FB1BD",
+ sv=function(d,c){return '<svg viewBox="'+(c=="wd"?"0 0 48 40":c=="sq"?"0 0 40 40":"0 0 24 40")+'" class="'+(c||"")+'" aria-hidden="true">'+d+'</svg>'},
+ fg=function(m,l){return '<figure>'+m+'<figcaption>'+l+'</figcaption></figure>'},
+ ic=function(k){return fg(icon(k),t(N[k][0]))},
+ nm=function(s){s=t(s);return lang=="en"?s:s.split(" ")[0]},
+ gl=function(j){return fg(glass(R[j]),nm(R[j][0]))},
+ cit=function(a,b){return sv('<circle cx="20" cy="20" r="17" fill="'+a+'" '+S+'/><circle cx="20" cy="20" r="12" fill="'+b+'"/><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="'+a+'" stroke-width="1.5"/>',"sq")},
+ gs=function(d,l){return fg(sv(d+'<path d="M12 20v15M7 36h10" fill="none" '+S+'/>'),t(l))},
+ o="";
+ if(i==0)o=["shaker","jig","spoon","strn","mg","jui"].map(ic).join("");
+ if(i==1)o=["gin","wh","rum","teq","brandy","vod"].map(ic).join("");
+ if(i==2)o=fg(cit("#9CCB5A","#D9F0A8"),t("青檸|Lime"))+fg(cit("#E2C536","#FBF0A8"),t("黃檸|Lemon"))+fg('<div class="fbar"><span style="flex:1;background:#F4E6B8"></span><span style="flex:1;background:#CFE6EE"></span></div>',t("單糖漿 1:1（糖:水）|Simple 1:1 (sugar:water)"))+fg('<div class="fbar"><span style="flex:2;background:#F4E6B8"></span><span style="flex:1;background:#CFE6EE"></span></div>',t("雙糖漿 2:1（糖:水）|Rich 2:1 (sugar:water)"));
+ if(i==3)o=fg(sv('<g transform="rotate(25 24 20)"><path d="M18 3h12v6H18z" fill="'+f+'" '+S+'/><path d="M15 9h18l-3 28H18z" fill="'+f+'" '+S+'/></g><path d="M5 12q-3 8 0 16M43 12q3 8 0 16" fill="none" '+S+'/>',"wd"),t("搖 10–15 秒，杯身結霜|Shake 10–15 s until frosted"));
+ if(i==4)o=[0,1,2,5,6].map(gl).join("");
+ if(i==5)o=["sour","fizz","equal","mart","high"].map(function(k){return fg(bar(F[k][2]),nm(F[k][0]))}).join("");
+ if(i==6)o=["sv","dv","cam","ts"].map(ic).join("");
+ if(i==7)o=fg(sv('<path d="M24 8Q14 4 4 8v26q10-4 20 0 10-4 20 0V8q-10-4-20 0zM24 8v26" fill="#F4E6B8" '+S+'/>',"wd"),t("讀書|Read"));
+ if(i==8)o=fg(sv('<path d="M10 6h20l-2 30H12z" fill="'+f+'" fill-opacity=".5" '+S+'/><path d="M24 2l-6 30" fill="none" '+S+'/><path d="M36 15a8 8 0 1 1-2-7M36 7v4h-4" fill="none" '+S+'/>',"wd"),t("攪拌 25–30 秒|Stir 25–30 s"));
+ if(i==9)o=fg(sv('<rect x="14" y="2" width="8" height="8" rx="1" fill="var(--ink)"/><path d="M12 10h12l2 4v22a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V14z" fill="#7A4B2A" '+S+'/><path d="M38 12c-2 4-3 6-3 8a3 3 0 0 0 6 0c0-2-1-4-3-8z" fill="#7A4B2A" '+S+'/>',"wd"),t("1 dash 約 1 ml 以下|1 dash is under about 1 ml"));
+ if(i==10)o=gs('<path d="M3 6h18c0 9-4 14-9 14S3 15 3 6z" fill="#F4E6B8" fill-opacity=".6" '+S+'/>',"碟形杯|Coupe")+gs('<path d="M2 5h20L12 20z" fill="#F4E6B8" fill-opacity=".6" '+S+'/>',"馬丁尼杯|Martini")+fg(sv('<path d="M5 10h14l-1.5 24h-11z" fill="#F0A25A" fill-opacity=".5" '+S+'/>'),t("古典杯|Rocks"))+fg(sv('<path d="M7 3h10l-1 34H8z" fill="#DCEBF1" fill-opacity=".7" '+S+'/>'),t("高球杯|Highball"));
+ if(i==11)o=fg(cit("#E2C536","#FBF0A8"),t("柑橘片|Citrus wheel"))+fg(sv('<ellipse cx="14" cy="20" rx="8" ry="12" transform="rotate(-30 14 20)" fill="#4FA66A" '+S+'/><ellipse cx="26" cy="20" rx="8" ry="12" transform="rotate(30 26 20)" fill="#6CC07F" '+S+'/>',"sq"),t("薄荷|Mint"))+fg(sv('<circle cx="16" cy="28" r="8" fill="#B0173A" '+S+'/><path d="M16 20q4-12 12-14" fill="none" '+S+'/>',"sq"),t("櫻桃|Cherry"));
+ if(i==12)o=fg(sv('<circle cx="14" cy="22" r="10" fill="#9CCB5A" fill-opacity=".7" '+S+'/><circle cx="34" cy="16" r="7" fill="#F0A25A" fill-opacity=".7" '+S+'/><circle cx="30" cy="32" r="4" fill="#C2185B" fill-opacity=".7" '+S+'/>',"wd"),t("球化|Spherification"));
+ return '<div class="art">'+o+'</div>'}
+function vPath(){var dn=0,h="";
+h='<div class="note"><b>'+t("從這裡開始（第 1 週）|Start here (week 1)")+'</b><ol class="pts">'+t("買起步組合：雪克杯、量酒器、吧匙、濾冰器，加琶酒與波本威士忌。¦用水加冰練搬壺，每天 5 分鐘。¦做一杯金湯力，再做一杯大吉利。¦每杯都嘗一口，寫下太酸、太甜還是剛好。|Buy the starter set: shaker, jigger, bar spoon, strainer, plus gin and bourbon.¦Practice shaking with water and ice, 5 minutes a day.¦Make a Gin & Tonic, then a Daiquiri.¦Taste each one and note whether it is too sour, too sweet or just right.").split("¦").map(function(q){return '<li>'+q+'</li>'}).join("")+'</ol><button class="lnk" data-go="shop">'+t("選購清單|Shopping")+'</button> <button class="lnk" data-go="rec">'+t("配方庫|Recipes")+'</button></div>';
+ST.forEach(function(g){h+='<div class="stage"><h2>'+t(g[0])+'</h2><p class="meta" style="margin:0 0 10px">'+t(g[1])+'</p></div>';
+ g[2].forEach(function(i){var x=RM[i],o=open["p"+i];
+  h+='<div class="card"><button class="head" aria-expanded="'+!!o+'" data-p="'+i+'"><span><span class="name">'+t(x[0])+'</span><br><span class="meta">'+t(x[1])+'</span></span></button>';
+  if(o)h+='<div class="body">'+art(i)+'<ul class="pts">'+t(PT[i]).split("¦").map(function(q){return '<li>'+q+'</li>'}).join("")+'</ul><h3>'+t(U.prac)+'</h3><ul class="pts">'+t(PR[i]).split("¦").map(function(q){return '<li>'+q+'</li>'}).join("")+'</ul>'+(LK[i]?'<button class="lnk" data-go="'+LK[i]+'">'+t(U.go)+'</button>':'')+'</div>';
+  h+='</div>'})});
+$("#view").innerHTML=h;
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){open["p"+b.dataset.p]=!open["p"+b.dataset.p];vPath()}});
+
+document.querySelectorAll(".lnk").forEach(function(b){b.onclick=function(){cur=b.dataset.go;render()}})}
+var Q0=Q;function sh(a){return a.sort(function(){return Math.random()-.5})}
+function mkQ(){Q=Q0.concat(sh(G.slice()).slice(0,5).map(function(x){var o=sh([x[1]].concat(sh(G.filter(function(y){return y!==x})).slice(0,2).map(function(y){return y[1]}))),a=x[0].split("|");return ["「"+a[0]+"」是什麼意思？|What does “"+(a[1]||a[0])+"” mean?",o,o.indexOf(x[1]),x[1]]}))}
+var TI=["入門|Entry","中階|Mid-range","進階|Premium"],SPK=["gin","wh","rum","teq","vod","brandy","sv","dv","ts","cam"];
+var BR={gin:["入門先選倫敦干型，標示 London Dry 的風味最不會偏；金湯力最能喝出品牌差異。|Start with a London Dry; a G&T shows brand differences best.",[["Beefeater",0,750,150,22,"經典倫敦干型，柑橘感明顯，性價比高。|Classic London Dry, clear citrus, great value."],["Tanqueray",1,900,200,28,"松針香更濃，酒體硬朗，適合金湯力。|Piney and firm; excellent in a G&T."],["Bombay Sapphire",1,900,190,28,"香料與柑橘更柔和。|Softer, with spice and citrus."],["Hendrick’s",2,1500,350,38,"加入小黃瓜與玫瑰，風格獨特，適合純飲。|Cucumber and rose; distinctive, nice neat."]]],
+wh:["調酒先選 45% 左右的波本；想做老式或威士忌酸，建議挑酒精度稍高的款式，風味不會被稀釋。|For mixing pick a bourbon around 45% ABV; a slightly higher proof holds up better in an Old Fashioned or Sour.",[["Jim Beam",0,700,130,20,"入門波本，甜香柔和，適合練習。|Entry bourbon, soft sweetness, good for practice."],["Buffalo Trace",1,1100,220,28,"香草焦糖平衡，調酒與純飲都適合。|Balanced vanilla and caramel; good mixed or neat."],["Maker’s Mark",1,1300,260,32,"以冬小麥取代黑麥，口感圓潤。|Wheated bourbon, round and soft."],["Wild Turkey 101",1,1200,250,30,"酒精度 50.5%，風味更強，很適合老式。|50.5% ABV and bolder; great in an Old Fashioned."]]],
+rum:["酸酒與莫希托用清爽的白朗姆；想要更多風味再試牙買加或陳年款。|Use a light white rum for sours and Mojitos; try Jamaican or aged styles for more character.",[["Bacardi Carta Blanca",0,600,100,18,"清爽中性，入門白朗姆。|Light and neutral; entry white rum."],["Plantation 3 Stars",1,1000,200,25,"混合多產地白朗姆，風味更豐富。|A blend of several origins; more character."],["Appleton Estate",1,1100,220,28,"牙買加朗姆，帶香料與橙皮風味。|Jamaican rum with spice and orange peel."],["Diplomático Reserva",2,1400,280,35,"委內瑞拉，甜潤厚實，適合純飲。|Venezuelan, sweet and rich; best sipped."]]],
+teq:["瓶身要標示 100% agave（100% 藍色龍舌蘭），避免混合型；調酒用 Blanco 即可。|Look for 100% agave on the label and avoid mixto; Blanco is enough for cocktails.",[["Olmeca Altos",0,700,130,22,"為調酒設計，草本與柑橘感。|Made with mixing in mind; herbal and citrus."],["Espolòn Blanco",0,800,150,25,"100% 藍色龍舌蘭，性價比高。|100% blue agave, great value."],["Cazadores",1,900,170,28,"口感柔和，帶柑橘與胡椒。|Soft, with citrus and pepper."],["Don Julio Blanco",2,1800,400,50,"更細緻，適合純飲與簡單調酒。|More refined; for sipping or simple drinks."]]],
+vod:["伏特加品牌差異小，調酒用入門到中階款就夠，貴的留給純飲。|Vodka brands differ little; entry to mid-range is plenty for mixing.",[["Smirnoff No.21",0,500,80,16,"入門，口感乾淨。|Entry, clean."],["Absolut",0,600,100,20,"瑞典穀物伏特加，口感圓潤。|Swedish grain vodka, round."],["Ketel One",1,800,170,25,"荷蘭，清爽順口。|Dutch, crisp and smooth."],["Grey Goose",2,1200,260,35,"法國，口感順滑。|French, silky."]]],
+brandy:["調酒用 VS 等級就夠；VSOP 以上留給純飲。|VS grade is enough for mixing; keep VSOP and above for sipping.",[["E&J VS",0,500,90,15,"美國加州白蘭地，甜柔，入門。|California brandy; soft and sweet; entry."],["Courvoisier VS",1,1000,280,35,"法國干邑，果香明顯。|French Cognac with clear fruit."],["Hennessy VS",1,1100,320,40,"法國干邑，常見且穩定。|French Cognac; widely available and consistent."],["Rémy Martin VSOP",2,1700,450,55,"更圓潤，適合純飲。|Rounder; better for sipping."]]]};
+var SPN={sv:"甜味美思（紅）|Sweet vermouth",dv:"乾味美思（白）|Dry vermouth",ts:"橙皮酒|Orange liqueur",cam:"苦味酒|Bitter aperitifs"};
+var FD={gin:["柑橘|Citrus","松針|Juniper","香料|Spice","花香|Floral"],wh:["香草|Vanilla","焦糖|Caramel","辛香|Spice","橡木|Oak"]};
+var FL={"Beefeater":[4,3,2,1],"Tanqueray":[2,5,3,1],"Bombay Sapphire":[3,3,3,2],"Hendrick’s":[1,2,2,5],"Jim Beam":[2,3,2,3],"Buffalo Trace":[4,4,2,3],"Maker’s Mark":[3,4,1,3],"Wild Turkey 101":[3,3,5,4]};
+function fl(k,n){var v=FL[n];return v?FD[k].map(function(d,i){return '<div class="fl"><span>'+t(d)+'</span><u><b style="width:'+v[i]*20+'%"></b></u></div>'}).join(""):""}
+BR.sv=["甜味美思開瓶後要冷藏，1–2 個月內用完；買小瓶更劃算。|Refrigerate after opening and use within 1–2 months; small bottles are better value.",[["Martini Rosso",0,450,80,14,"義大利，香草與焦糖感，入門常見。|Italian; vanilla and caramel; a common entry choice."],["Dolin Rouge",1,600,110,18,"法國，較清爽，不易過甜。|French; lighter and less sweet."],["Cinzano 1757",1,600,110,18,"義大利，香料與苦橙感，性價比高。|Italian; spice and bitter orange; good value."],["Carpano Antica",2,1100,230,35,"濃郁的香草與香料，適合尼格羅尼與純飲。|Rich vanilla and spice; great in a Negroni or neat."]]];
+BR.dv=["乾味美思用在馬丁尼，同樣開瓶後冷藏並盡快用完。|Dry vermouth goes in Martinis; also refrigerate and use soon.",[["Martini Extra Dry",0,450,80,13,"入門，清爽帶草本感。|Entry; crisp with herbal notes."],["Dolin Dry",1,550,110,16,"法國，清淡細膩，適合乾馬丁尼。|French; delicate; suits a Dry Martini."],["Noilly Prat",1,600,130,18,"法國，草本與微鹹感，經典選擇。|French; herbal with a slight savory edge; the classic pick."]]];
+BR.ts=["橙皮酒是瑪格麗特與側車的關鍵；入門款已經能用，想更細膩再升級。|Orange liqueur is key in Margaritas and Sidecars; entry bottles work, upgrade for finesse.",[["De Kuyper Triple Sec",0,500,80,14,"入門，甜度較高，適合練習。|Entry; on the sweet side; good for practice."],["Cointreau",2,1000,230,38,"清澄乾淨的橙皮香，調酒常用的標準。|Clean orange-peel aroma; a standard in bars."],["Grand Marnier",2,1300,300,45,"以白蘭地為基底，更圓潤厚實。|Cognac-based; rounder and richer."]]];
+BR.cam=["苦味酒適合尼格羅尼與 Spritz；先小口純飲，確認自己能接受苦味。|Bitter aperitifs suit Negronis and Spritzes; sip neat first to see if you like the bitterness.",[["Aperol",0,700,120,24,"義大利，較柔和，苦味低，入門友善。|Italian; milder and less bitter; beginner-friendly."],["Campari",1,900,160,28,"義大利，苦橙與草本，尼格羅尼必備。|Italian; bitter orange and herbs; essential for a Negroni."],["Select Aperitivo",1,900,170,28,"威尼斯風格，帶草本與香料感。|Venetian style; herbal and spiced."]]];
+function ph(n,svg){return '<span class="pw">'+svg+'<img src="images/brands/'+n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+'.jpg" alt="'+n+'"></span>'}
+function lab(n,c){var w=n.split(" "),a=w[0],b=w.slice(1).join(" "),fs=a.length>9?4.6:6;return '<svg viewBox="0 0 60 120" aria-hidden="true"><rect x="25" y="2" width="10" height="16" rx="2" fill="var(--ink)"/><path d="M24 18h12v14c0 6 12 10 12 22v58a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V54c0-12 12-16 12-22z" fill="'+(c||"#B8702F")+'" stroke="var(--ink)" stroke-width="1.5"/><rect x="13" y="62" width="34" height="34" rx="2" fill="#FBF7EE" stroke="var(--ink)"/><text x="30" y="'+(b?77:82)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#2A1B3D" font-family="serif">'+a+'</text>'+(b?'<text x="30" y="87" text-anchor="middle" font-size="5" fill="#2A1B3D" font-family="serif">'+b+'</text>':'')+'</svg>'}
+function vSp(){var h='<p class="note">'+t(U.spnote)+'</p>';
+ SPK.forEach(function(k){var o=open["s"+k];h+='<div class="card"><button class="head" aria-expanded="'+!!o+'" data-s="'+k+'"><span class="ic">'+icon(k)+'</span><span><span class="name">'+t(SPN[k]||N[k][0])+'</span><br><span class="meta">'+BR[k][1].length+' '+t("個品牌|brands")+'</span></span></button>';
+  if(o)h+='<div class="body"><p class="note" style="margin-top:14px">'+t(BR[k][0])+(FD[k]?' '+t(U.fln):'')+'</p>'+BR[k][1].map(function(b){return '<div class="brand">'+ph(b[0],lab(b[0],N[k][1]))+'<div><b>'+b[0]+'</b> <span class="meta">'+t(TI[b[1]])+'</span><div class="total" style="font-size:1.1rem">'+price(b)+'</div><div class="meta">'+t(b[5])+'</div>'+fl(k,b[0])+'</div></div>'}).join("")+'</div>';
+  h+='</div>'});
+ $("#view").innerHTML=h;
+ document.querySelectorAll(".pw img").forEach(function(im){function ok(){im.parentNode.classList.add("on")}if(im.complete){if(im.naturalWidth)ok();else im.remove()}else{im.onload=ok;im.onerror=function(){im.remove()}}});
+ document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){open["s"+b.dataset.s]=!open["s"+b.dataset.s];vSp()}})}
+function render(){
+ document.documentElement.lang=lang=="en"?"en":lang=="cn"?"zh-Hans":"zh-Hant";
+ document.title=t(U.title);$("#ttl").textContent=t(U.title);$("#lead").textContent=t(U.lead);$("#foot").textContent=t(U.foot);
+ $("#langs").innerHTML=[["tw","繁體"],["cn","简体"],["en","English"]].map(function(l){return '<button class="chip" aria-pressed="'+(lang==l[0])+'" data-l="'+l[0]+'">'+l[1]+'</button>'}).join("");
+ document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang=b.dataset.l;save("bs-lang",lang);render()}});
+ $("#tabs").innerHTML=["path","rec","fw","sp","shop","quiz","gloss"].map(function(k){return '<button class="tab" role="tab" aria-selected="'+(k==cur)+'" data-t="'+k+'">'+t(U[k])+'</button>'}).join("");
+ document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){cur=b.dataset.t;render()}});
+ ({path:vPath,rec:vRec,fw:vFw,shop:vShop,quiz:vQuiz,gloss:vGloss,sp:vSp})[cur]()}
+mkQ();render();
+</script>
+</body>
+</html>
